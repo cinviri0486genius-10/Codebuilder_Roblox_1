@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luau Code Builder - Aprende a Programar en Roblox</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="topbar">
+            <div class="brand">
+                <span class="roblox-icon"></span>
+                <h1>LUAU STUDIO // <span class="accent">CODE BUILDER</span></h1>
+            </div>
+            <div class="hud">
+                <span class="pill">Misión <span id="level-display">1</span> / 6</span>
+                <span class="pill xp-pill">XP: <span id="xp-display">0</span></span>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Panel Izquierdo: Escenario Visual de Roblox + Misión -->
+            <section class="stage-panel">
+                <div id="mission-card" class="mission-card">
+                    <span id="mission-tag" class="mission-tag">Nivel 1 • Variables y Propiedades</span>
+                    <h2 id="mission-title">Cargando misión...</h2>
+                    <p id="mission-desc"></p>
+                </div>
+
+                <!-- Simulador de la Pieza en Workspace -->
+                <div class="workspace-box">
+                    <div class="workspace-label">🌐 Workspace.MiBloque</div>
+                    <div id="roblox-part" class="roblox-part">Part</div>
+                    <div id="part-status" class="part-status">Anchored: false | Transparency: 0</div>
+                </div>
+
+                <div id="output-console" class="output-console">
+                    > Output: Listo para ejecutar tu script...
+                </div>
+            </section>
+
+            <!-- Panel Derecho: Banco de Fichas y Editor Luau -->
+            <section class="builder-panel">
+                <div class="bank-section">
+                    <h3>🧩 1. Haz clic en las líneas de código para armar tu script:</h3>
+                    <div id="code-bank" class="code-bank"></div>
+                </div>
+
+                <div class="editor-section">
+                    <div class="editor-bar">
+                        <span>📜 Script.lua (Tu Código)</span>
+                        <button id="clear-btn" class="btn-small">🗑️ Limpiar</button>
+                    </div>
+                    <div id="script-area" class="script-area">
+                        <div class="empty-msg">Haz clic en las piezas de arriba para agregarlas aquí...</div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="run-btn" class="btn-run">▶ Ejecutar Script (Run)</button>
+                    <button id="hint-btn" class="btn-hint">💡 Pista</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Misión Completada -->
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🚀 ¡Script Ejecutado con Éxito! 🚀</h2>
+            <p id="win-explanation"></p>
+            <button id="next-btn" class="btn-run">Siguiente Misión ➔</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
